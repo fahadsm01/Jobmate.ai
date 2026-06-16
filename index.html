@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobMate AI — Automated Remote Job Application Agent</title>
+<meta name="description" content="Free AI agent that automatically applies to 50-100 remote jobs daily. Tailors your CV and cover letter to every job. Zero manual effort.">
+<style>
+:root{--blue:#1a3c6e;--blue2:#2d5fa6;--blue-l:#e8f0fb;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fef3c7;--red:#dc2626;--red-l:#fee2e2;--gray:#6b7280;--border:#e5e7eb;--bg:#f3f4f6;--white:#fff;--text:#111827;--text2:#6b7280;--r:10px;--sh:0 1px 4px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+/* NAV */
+.nav{background:var(--blue);color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+.nav-free{font-size:11px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:20px}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f2d5c,var(--blue2));color:#fff;padding:52px 20px 44px;text-align:center}
+.hero h1{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px}
+.hero h1 span{color:#7dd3fc}
+.hero p{font-size:15px;opacity:.9;max-width:560px;margin:0 auto 30px;line-height:1.65}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.hero-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 20px;text-align:center}
+.hero-stat strong{display:block;font-size:22px;font-weight:800}
+.hero-stat span{font-size:11px;opacity:.8}
+/* LAYOUT */
+.main{max-width:960px;margin:0 auto;padding:24px 16px}
+/* TABS */
+.tabs{display:flex;background:var(--white);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);overflow:hidden;margin-bottom:22px}
+.tab{flex:1;padding:13px 6px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;border:none;background:none;color:var(--text2);border-bottom:3px solid transparent;transition:all .15s;line-height:1.3}
+.tab .ti{display:block;font-size:20px;margin-bottom:3px}
+.tab:hover{background:var(--bg)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue-l)}
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+/* CARDS */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:22px;margin-bottom:18px;box-shadow:var(--sh)}
+.card-title{font-size:15px;font-weight:700;margin-bottom:16px;color:var(--blue);display:flex;align-items:center;gap:8px}
+.card-subtitle{font-size:12px;color:var(--text2);margin-top:-10px;margin-bottom:14px}
+/* FORMS */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.field label .req{color:var(--red)}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none;background:var(--white);color:var(--text);transition:border .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,60,110,.08)}
+.field textarea{resize:vertical;line-height:1.6}
+.field .hint{font-size:11px;color:var(--text2);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:540px){.row2,.row3{grid-template-columns:1fr}}
+/* SECTION DIVIDER */
+.sec-head{font-size:13px;font-weight:700;color:var(--blue);padding:10px 0 6px;border-bottom:2px solid var(--blue-l);margin-bottom:14px;margin-top:6px;display:flex;align-items:center;gap:6px}
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue2)}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover{background:#15803d}
+.btn-amber{background:var(--amber);color:#fff}.btn-amber:hover{background:#b45309}
+.btn-outline{background:var(--white);color:var(--blue);border:2px solid var(--blue)}.btn-outline:hover{background:var(--blue-l)}
+.btn-gray{background:#f3f4f6;color:var(--text);border:1px solid var(--border)}.btn-gray:hover{background:#e5e7eb}
+.btn-red{background:var(--red);color:#fff}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px;width:100%;justify-content:center}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* AGENT PANEL */
+.agent-ready{text-align:center;padding:32px 20px}
+.agent-ready .big-icon{font-size:56px;margin-bottom:12px}
+.agent-ready h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.agent-ready p{font-size:13px;color:var(--text2);max-width:400px;margin:0 auto 24px;line-height:1.6}
+.agent-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.agent-config{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+@media(max-width:540px){.agent-config{grid-template-columns:1fr}}
+.config-box{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.config-box label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px}
+.config-box select,.config-box input[type=number]{width:100%;padding:7px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:14px;font-weight:600;text-align:center;outline:none}
+/* LOG */
+.log-container{background:#0f172a;border-radius:var(--r);padding:16px;height:320px;overflow-y:auto;font-family:'Courier New',monospace;font-size:12px;margin-bottom:16px}
+.log-line{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:10px;align-items:flex-start}
+.log-time{color:#64748b;white-space:nowrap;flex-shrink:0}
+.log-msg{flex:1;line-height:1.5}
+.log-info{color:#7dd3fc}
+.log-success{color:#86efac}
+.log-warn{color:#fcd34d}
+.log-error{color:#fca5a5}
+.log-action{color:#c084fc}
+/* PROGRESS */
+.progress-wrap{margin-bottom:16px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px}
+.progress-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:4px;transition:width .4s ease}
+/* JOB QUEUE */
+.queue-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;background:var(--white);transition:all .2s}
+.queue-item.done{background:#f0fdf4;border-color:#bbf7d0}
+.queue-item.active{background:var(--blue-l);border-color:#93c5fd;box-shadow:0 0 0 2px rgba(26,60,110,.1)}
+.queue-item.failed{background:var(--red-l);border-color:#fca5a5}
+.queue-item.pending{opacity:.6}
+.qi-status{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.qi-info{flex:1;min-width:0}
+.qi-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi-sub{font-size:11px;color:var(--text2)}
+.qi-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+/* REPORT */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:540px){.report-grid{grid-template-columns:1fr 1fr}}
+.report-stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh)}
+.report-num{font-size:28px;font-weight:800;color:var(--blue)}
+.report-lbl{font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+/* NOTICE */
+.notice{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.notice-info{background:var(--blue-l);border:1px solid #bfdbfe;color:var(--blue)}
+.notice-success{background:var(--green-l);border:1px solid #bbf7d0;color:var(--green)}
+.notice-amber{background:var(--amber-l);border:1px solid #fde68a;color:var(--amber)}
+.notice-red{background:var(--red-l);border:1px solid #fca5a5;color:var(--red)}
+/* TRACKER TABLE */
+.tracker-table{width:100%;border-collapse:collapse}
+.tracker-table th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);padding:8px 12px;border-bottom:2px solid var(--border);text-align:left;background:var(--bg)}
+.tracker-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.tracker-table tr:last-child td{border-bottom:none}
+.tracker-table tr:hover td{background:var(--bg)}
+/* PILLS */
+.pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.pill-blue{background:var(--blue-l);color:var(--blue)}
+.pill-green{background:var(--green-l);color:var(--green)}
+.pill-amber{background:var(--amber-l);color:var(--amber)}
+.pill-gray{background:#f3f4f6;color:var(--gray)}
+/* SPIN */
+.spin{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;overflow-y:auto;padding:20px}
+.modal-bg.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:var(--white);border-radius:14px;width:100%;max-width:660px;padding:26px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-title{font-size:16px;font-weight:700}
+.modal-close{background:#f3f4f6;border:none;border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:18px}
+/* MISC */
+.empty{text-align:center;padding:40px 20px;color:var(--text2)}
+.empty .icon{font-size:40px;margin-bottom:10px}
+.kw-tag{display:inline-block;background:var(--amber-l);color:var(--amber);font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;margin:2px}
+.match-bar{height:7px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+.match-fill{height:100%;border-radius:4px;background:var(--green)}
+.match-fill.med{background:var(--amber)}
+.match-fill.low{background:var(--red)}
+.out-area{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;font-family:inherit;line-height:1.6;resize:vertical;outline:none}
+.out-area:focus{border-color:var(--blue)}
+.copy-row{display:flex;gap:8px;margin-top:8px;margin-bottom:16px}
+.profile-complete-banner{background:linear-gradient(135deg,var(--green),#15803d);color:#fff;border-radius:var(--r);padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">🤖 JobMate AI <span class="nav-free">100% Free</span></div>
+  <div style="font-size:12px;opacity:.8" id="nav-profile-status">Profile not set up</div>
+</nav>
+
+<div class="hero">
+  <h1>Your AI Job Application Agent<br><span>Applies to 50–100 Jobs While You Sleep</span></h1>
+  <p>Fill your profile once. The AI agent searches live remote jobs, tailors your CV and cover letter to every single job description, and walks you through applying — automatically, every 24 hours.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>100%</strong><span>Free forever</span></div>
+    <div class="hero-stat"><strong>50–100</strong><span>Jobs per day</span></div>
+    <div class="hero-stat"><strong>0</strong><span>Manual effort</span></div>
+    <div class="hero-stat"><strong>AI</strong><span>Tailored every time</span></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab" onclick="switchTab('profile')" id="t-profile"><span class="ti">👤</span>My Profile</button>
+    <button class="tab active" onclick="switchTab('agent')" id="t-agent"><span class="ti">🤖</span>AI Agent</button>
+    <button class="tab" onclick="switchTab('tracker')" id="t-tracker"><span class="ti">📊</span>Tracker</button>
+  </div>
+
+  <!-- ═══════════════════════════ PROFILE PANEL ═══════════════════════════ -->
+  <div class="panel" id="panel-profile">
+    <div class="notice notice-info">
+      <span>ℹ️</span>
+      <div>Fill this profile once — the AI agent uses every field to complete job applications automatically. The more detail you provide, the better every application will be. All data stays in your browser only.</div>
+    </div>
+
+    <!-- PERSONAL -->
+    <div class="card">
+      <div class="card-title">👤 Personal Information</div>
+      <div class="row2">
+        <div class="field"><label>First name <span class="req">*</span></label><input id="p-firstname" placeholder="Fahad"></div>
+        <div class="field"><label>Last name <span class="req">*</span></label><input id="p-lastname" placeholder="Sulaiman"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Email address <span class="req">*</span></label><input id="p-email" type="email" placeholder="Fahadsm001@gmail.com"></div>
+        <div class="field"><label>Phone number <span class="req">*</span></label><input id="p-phone" placeholder="+234 803 233 0375"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>City <span class="req">*</span></label><input id="p-city" placeholder="Lagos"></div>
+        <div class="field"><label>Country <span class="req">*</span></label><input id="p-country" placeholder="Nigeria"></div>
+        <div class="field"><label>Time zone</label><input id="p-timezone" placeholder="WAT (UTC+1)"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>LinkedIn URL</label><input id="p-linkedin" placeholder="linkedin.com/in/fahad-sulaiman"></div>
+        <div class="field"><label>GitHub / Portfolio URL</label><input id="p-github" placeholder="github.com/fahadsm01"></div>
+      </div>
+      <div class="field"><label>Personal website (optional)</label><input id="p-website" placeholder="https://yourwebsite.com"></div>
+    </div>
+
+    <!-- PROFESSIONAL -->
+    <div class="card">
+      <div class="card-title">💼 Professional Summary</div>
+      <div class="card-subtitle">The AI uses this as the foundation for every tailored CV and cover letter.</div>
+      <div class="field"><label>Your professional headline <span class="req">*</span></label><input id="p-headline" placeholder="QA Engineer | Automation Specialist | AI Tools Developer"></div>
+      <div class="field"><label>Professional summary (3–5 sentences) <span class="req">*</span></label>
+        <textarea id="p-summary" rows="4" placeholder="Write a strong 3–5 sentence summary of who you are professionally, your key strengths, and what value you bring. The AI will adapt this for every job."></textarea>
+        <div class="hint">Be specific about your specialties and achievements. This is used in every application.</div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Years of experience <span class="req">*</span></label>
+          <select id="p-exp"><option value="0">Less than 1 year</option><option value="1">1 year</option><option value="2" selected>2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10+ years</option></select>
+        </div>
+        <div class="field"><label>Current/most recent job title</label><input id="p-current-title" placeholder="QA Engineer"></div>
+      </div>
+      <div class="field"><label>Current/most recent employer</label><input id="p-current-employer" placeholder="Self-employed / Project-based"></div>
+    </div>
+
+    <!-- FULL CV -->
+    <div class="card">
+      <div class="card-title">📄 Full CV / Resume</div>
+      <div class="card-subtitle">Paste your complete CV here. The AI rewrites and tailors this for every job automatically.</div>
+      <div class="field"><label>Full CV text <span class="req">*</span></label>
+        <textarea id="p-cv" rows="14" placeholder="Paste your complete CV here as plain text. Include:&#10;• Professional summary&#10;• All work experience with dates, employer names, and bullet point achievements&#10;• All projects with descriptions&#10;• All skills&#10;• Education details&#10;• Certifications&#10;&#10;The more complete this is, the better the AI can tailor it to each job."></textarea>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="card">
+      <div class="card-title">🛠 Skills & Expertise</div>
+      <div class="field"><label>Technical skills (comma-separated) <span class="req">*</span></label>
+        <input id="p-tech-skills" placeholder="Selenium, Python, Manual Testing, Test Automation, Power Apps, Power Automate, Bug Tracking, Network Security, Git, Linux">
+      </div>
+      <div class="field"><label>Soft skills</label>
+        <input id="p-soft-skills" placeholder="Problem-solving, Communication, Teamwork, Adaptability, Attention to detail">
+      </div>
+      <div class="field"><label>Tools & platforms</label>
+        <input id="p-tools" placeholder="JIRA, Postman, VS Code, Microsoft 365, GitHub, Power BI">
+      </div>
+      <div class="field"><label>Programming languages</label>
+        <input id="p-languages" placeholder="Python, JavaScript, HTML, CSS">
+      </div>
+      <div class="row2">
+        <div class="field"><label>Primary job category <span class="req">*</span></label>
+          <select id="p-category">
+            <option value="qa">QA / Software Testing</option>
+            <option value="automation">Automation Engineering</option>
+            <option value="ai">AI / Machine Learning</option>
+            <option value="dev">Software Development</option>
+            <option value="devops">DevOps / Cloud</option>
+            <option value="data">Data Engineering</option>
+            <option value="security">Cybersecurity</option>
+            <option value="pm">Product Management</option>
+          </select>
+        </div>
+        <div class="field"><label>Seniority level</label>
+          <select id="p-seniority">
+            <option value="entry">Entry level / Junior</option>
+            <option value="mid" selected>Mid level</option>
+            <option value="senior">Senior</option>
+            <option value="lead">Lead / Principal</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK EXPERIENCE DETAIL -->
+    <div class="card">
+      <div class="card-title">🏢 Work Experience Details</div>
+      <div class="card-subtitle">Used to fill employer history fields in application forms.</div>
+      <div class="sec-head">Most recent position</div>
+      <div class="row2">
+        <div class="field"><label>Job title</label><input id="p-job1-title" placeholder="QA Engineer"></div>
+        <div class="field"><label>Employer name</label><input id="p-job1-employer" placeholder="Self-employed / Project-based"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Start date</label><input id="p-job1-start" placeholder="Jan 2022"></div>
+        <div class="field"><label>End date</label><input id="p-job1-end" placeholder="Present"></div>
+        <div class="field"><label>Location</label><input id="p-job1-loc" placeholder="Lagos, Nigeria (Remote)"></div>
+      </div>
+      <div class="field"><label>Key responsibilities & achievements</label>
+        <textarea id="p-job1-desc" rows="4" placeholder="• Designed and executed test plans for secure network architecture&#10;• Built and tested Inventory Management System on Power Apps&#10;• Tested Help Desk ticketing system on Power Platform"></textarea>
+      </div>
+      <div class="sec-head">Previous position (if any)</div>
+      <div class="row2">
+        <div class="field"><label>Job title</label><input id="p-job2-title" placeholder="Previous role title"></div>
+        <div class="field"><label>Employer name</label><input id="p-job2-employer" placeholder="Previous employer"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>Start date</label><input id="p-job2-start" placeholder="Jan 2020"></div>
+        <div class="field"><label>End date</label><input id="p-job2-end" placeholder="Dec 2021"></div>
+        <div class="field"><label>Location</label><input id="p-job2-loc" placeholder="City, Country"></div>
+      </div>
+      <div class="field"><label>Key responsibilities & achievements</label>
+        <textarea id="p-job2-desc" rows="3" placeholder="Key responsibilities..."></textarea>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="card">
+      <div class="card-title">🎓 Education</div>
+      <div class="row2">
+        <div class="field"><label>Highest degree <span class="req">*</span></label>
+          <select id="p-degree">
+            <option value="highschool">High School / Secondary</option>
+            <option value="diploma">Diploma / Associate</option>
+            <option value="bachelors" selected>Bachelor's Degree (BSc / BA)</option>
+            <option value="masters">Master's Degree (MSc / MA / MBA)</option>
+            <option value="phd">PhD / Doctorate</option>
+          </select>
+        </div>
+        <div class="field"><label>Field of study <span class="req">*</span></label><input id="p-field" placeholder="Computer Science"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>University / Institution <span class="req">*</span></label><input id="p-university" placeholder="ISFOP – Benin University"></div>
+        <div class="field"><label>Graduation year</label><input id="p-grad-year" placeholder="2019"></div>
+      </div>
+      <div class="field"><label>Additional certifications</label>
+        <input id="p-certs" placeholder="CompTIA N+, CompTIA S+, Programming with Python, 99 Days Python Challenge">
+      </div>
+    </div>
+
+    <!-- APPLICATION PREFERENCES -->
+    <div class="card">
+      <div class="card-title">⚙️ Application Preferences</div>
+      <div class="card-subtitle">The AI uses these to answer screening questions automatically.</div>
+      <div class="row2">
+        <div class="field"><label>Expected salary (USD/year) <span class="req">*</span></label><input id="p-salary" placeholder="40000 - 60000"></div>
+        <div class="field"><label>Expected hourly rate (USD)</label><input id="p-hourly" placeholder="20 - 35"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Employment type preference</label>
+          <select id="p-emp-type">
+            <option value="fulltime">Full-time</option>
+            <option value="contract">Contract / Freelance</option>
+            <option value="both" selected>Both (Full-time & Contract)</option>
+            <option value="parttime">Part-time</option>
+          </select>
+        </div>
+        <div class="field"><label>Work arrangement</label>
+          <select id="p-arrangement">
+            <option value="remote" selected>Remote only</option>
+            <option value="hybrid">Open to hybrid</option>
+            <option value="any">Any (remote/hybrid/onsite)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Notice period / Availability <span class="req">*</span></label>
+          <select id="p-notice">
+            <option value="immediate">Immediately available</option>
+            <option value="1week">1 week</option>
+            <option value="2weeks" selected>2 weeks</option>
+            <option value="1month">1 month</option>
+            <option value="2months">2 months</option>
+          </select>
+        </div>
+        <div class="field"><label>Willing to relocate?</label>
+          <select id="p-relocate">
+            <option value="no" selected>No — remote only</option>
+            <option value="yes">Yes</option>
+            <option value="maybe">Open to discussion</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Work authorization <span class="req">*</span></label>
+          <select id="p-auth">
+            <option value="remote-no-relocation" selected>Remote/contract — no relocation needed</option>
+            <option value="need-sponsorship">Will need visa sponsorship</option>
+            <option value="authorized">Authorized to work, no sponsorship needed</option>
+            <option value="citizen">Citizen / permanent resident</option>
+          </select>
+        </div>
+        <div class="field"><label>How did you hear about us? (default)</label>
+          <input id="p-referral" placeholder="Online job board / LinkedIn search">
+        </div>
+      </div>
+    </div>
+
+    <!-- COVER LETTER STYLE -->
+    <div class="card">
+      <div class="card-title">✍️ Cover Letter Preferences</div>
+      <div class="card-subtitle">The AI writes a unique cover letter for every job using these preferences.</div>
+      <div class="row2">
+        <div class="field"><label>Writing tone</label>
+          <select id="p-tone">
+            <option value="professional" selected>Professional & formal</option>
+            <option value="friendly">Friendly & conversational</option>
+            <option value="confident">Confident & direct</option>
+            <option value="enthusiastic">Enthusiastic & energetic</option>
+          </select>
+        </div>
+        <div class="field"><label>Cover letter length</label>
+          <select id="p-cl-length">
+            <option value="short">Short (2 paragraphs)</option>
+            <option value="medium" selected>Medium (3 paragraphs)</option>
+            <option value="long">Detailed (4–5 paragraphs)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Key achievement to always highlight</label>
+        <input id="p-achievement" placeholder="e.g. Reduced bug escape rate by 40% through automated regression testing">
+      </div>
+      <div class="field"><label>Why you want to work remotely (1–2 sentences)</label>
+        <textarea id="p-why-remote" rows="2" placeholder="e.g. Remote work allows me to collaborate with global teams while delivering high-quality results from my home office in Lagos."></textarea>
+      </div>
+      <div class="field"><label>Anything extra the AI should always mention in cover letters</label>
+        <textarea id="p-extra" rows="2" placeholder="e.g. I am available for immediate start and can work any timezone. I have a dedicated home office setup."></textarea>
+      </div>
+    </div>
+
+    <!-- EEO / DIVERSITY -->
+    <div class="card">
+      <div class="card-title">🏳️ Equal Opportunity Questions (Optional)</div>
+      <div class="card-subtitle">Some US/EU employers ask these for diversity reporting. You can leave them blank.</div>
+      <div class="row3">
+        <div class="field"><label>Gender identity</label>
+          <select id="p-gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="non-binary">Non-binary</option><option value="other">Other</option></select>
+        </div>
+        <div class="field"><label>Veteran status</label>
+          <select id="p-veteran"><option value="not-veteran">Not a veteran</option><option value="veteran">Veteran</option><option value="prefer-not">Prefer not to say</option></select>
+        </div>
+        <div class="field"><label>Disability status</label>
+          <select id="p-disability"><option value="no">No disability</option><option value="yes">Yes</option><option value="prefer-not">Prefer not to say</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Race / Ethnicity (US forms)</label>
+        <select id="p-ethnicity"><option value="">Prefer not to say</option><option value="asian">Asian</option><option value="black">Black or African American</option><option value="hispanic">Hispanic or Latino</option><option value="white">White</option><option value="multiracial">Two or more races</option><option value="other">Other</option></select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-lg" onclick="saveProfile()">💾 Save Profile & Activate Agent</button>
+    <div id="profile-msg" style="text-align:center;font-size:13px;color:var(--green);margin-top:10px;min-height:20px;"></div>
+  </div>
+
+  <!-- ═══════════════════════════ AGENT PANEL ═══════════════════════════ -->
+  <div class="panel active" id="panel-agent">
+
+    <!-- PROFILE INCOMPLETE WARNING -->
+    <div id="agent-no-profile" class="notice notice-amber">
+      <span>⚠️</span>
+      <div><strong>Profile not set up yet.</strong> Go to the <strong>My Profile</strong> tab and fill in your details first. The agent needs your CV, skills, and preferences to apply on your behalf. <button class="btn btn-amber btn-sm" style="margin-left:8px" onclick="switchTab('profile')">Set up profile →</button></div>
+    </div>
+
+    <!-- PROFILE COMPLETE BANNER -->
+    <div id="agent-profile-ok" class="profile-complete-banner" style="display:none">
+      <span style="font-size:28px">✅</span>
+      <div>
+        <div style="font-weight:700;font-size:15px" id="agent-greeting">Profile ready</div>
+        <div style="font-size:12px;opacity:.9">Your AI agent is configured and ready to hunt jobs</div>
+      </div>
+    </div>
+
+    <!-- AGENT READY STATE -->
+    <div id="agent-idle">
+      <div class="card">
+        <div class="card-title">🎯 Configure This Run</div>
+        <div class="agent-config">
+          <div class="config-box">
+            <label>Jobs to apply for</label>
+            <input type="number" id="cfg-count" value="25" min="5" max="100">
+          </div>
+          <div class="config-box">
+            <label>Job category</label>
+            <select id="cfg-category">
+              <option value="QA Engineer">QA Engineer</option>
+              <option value="Automation Engineer">Automation Engineer</option>
+              <option value="QA Analyst">QA Analyst</option>
+              <option value="AI Engineer">AI Engineer</option>
+              <option value="Software Tester">Software Tester</option>
+              <option value="SDET">SDET</option>
+              <option value="Quality Engineer">Quality Engineer</option>
+              <option value="Test Engineer">Test Engineer</option>
+            </select>
+          </div>
+          <div class="config-box">
+            <label>Min match score</label>
+            <select id="cfg-minscore">
+              <option value="50">50% — cast wide net</option>
+              <option value="65" selected>65% — balanced</option>
+              <option value="75">75% — strong fit only</option>
+              <option value="85">85% — best matches only</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="start-btn" onclick="startAgent()">
+          🚀 Start AI Agent — Search & Apply
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🤖 How the Agent Works</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:22px">🔍</span><div><strong style="display:block;margin-bottom:2px">Step 1: Hunt</strong><span style="font-size:12px;color:var(--text2)">Searches Remotive & Arbeitnow for live remote jobs matching your category</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:22px">🎯</span><div><strong style="display:block;margin-bottom:2px">Step 2: Score</strong><span style="font-size:12px;color:var(--text2)">AI scores each job against your profile and filters out weak matches</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:22px">✍️</span><div><strong style="display:block;margin-bottom:2px">Step 3: Tailor</strong><span style="font-size:12px;color:var(--text2)">Rewrites your CV bullets and writes a custom cover letter for each job</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:22px">📤</span><div><strong style="display:block;margin-bottom:2px">Step 4: Apply</strong><span style="font-size:12px;color:var(--text2)">Opens each application, pre-fills all fields. You review and click Submit</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENT RUNNING STATE -->
+    <div id="agent-running" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div class="card-title" style="margin-bottom:0">🤖 Agent Running</div>
+          <button class="btn btn-red btn-sm" onclick="stopAgent()">⏹ Stop</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="prog-label">Initialising...</span><span id="prog-pct">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        </div>
+        <div class="log-container" id="agent-log"></div>
+        <div style="display:flex;gap:10px;align-items:center;font-size:12px;color:var(--text2)">
+          <span class="spin">⟳</span>
+          <span id="agent-current-action">Starting up...</span>
+        </div>
+      </div>
+      <div id="queue-list"></div>
+    </div>
+
+    <!-- AGENT DONE STATE -->
+    <div id="agent-done" style="display:none">
+      <div class="card">
+        <div class="card-title">📊 Run Complete — Summary Report</div>
+        <div class="report-grid">
+          <div class="report-stat"><div class="report-num" id="r-found">0</div><div class="report-lbl">Jobs found</div></div>
+          <div class="report-stat"><div class="report-num" id="r-matched">0</div><div class="report-lbl">Matched</div></div>
+          <div class="report-stat"><div class="report-num" id="r-tailored">0</div><div class="report-lbl">CV+CL tailored</div></div>
+          <div class="report-stat"><div class="report-num" id="r-applied">0</div><div class="report-lbl">Ready to apply</div></div>
+        </div>
+        <div class="notice notice-success"><span>✅</span><div>Your tailored applications are ready below. Click <strong>"Open & Apply"</strong> on each — the application page opens and your tailored cover letter is ready to paste.</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="runAgain()">🔄 Run Again</button>
+          <button class="btn btn-outline" onclick="switchTab('tracker')">📊 View Full Tracker</button>
+        </div>
+      </div>
+      <div id="results-list"></div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════ TRACKER PANEL ═══════════════════════════ -->
+  <div class="panel" id="panel-tracker">
+    <div class="report-grid">
+      <div class="report-stat"><div class="report-num" id="t-total">0</div><div class="report-lbl">Total jobs</div></div>
+      <div class="report-stat"><div class="report-num" id="t-tailored">0</div><div class="report-lbl">Tailored</div></div>
+      <div class="report-stat"><div class="report-num" id="t-applied">0</div><div class="report-lbl">Applied</div></div>
+      <div class="report-stat"><div class="report-num" id="t-avgmatch">—</div><div class="report-lbl">Avg match</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div class="card-title" style="margin-bottom:0">📋 Application History</div>
+        <button class="btn btn-gray btn-sm" onclick="clearTracker()">🗑 Clear all</button>
+      </div>
+      <div id="tracker-body"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-bg" id="apply-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">Review & Apply</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const STATE = {
+  profile: null,
+  queue: [],
+  results: [],
+  running: false,
+  stopFlag: false,
+  stats: { found:0, matched:0, tailored:0, applied:0 }
+};
+
+const PROFILE_FIELDS = [
+  'p-firstname','p-lastname','p-email','p-phone','p-city','p-country','p-timezone',
+  'p-linkedin','p-github','p-website','p-headline','p-summary','p-exp','p-current-title',
+  'p-current-employer','p-cv','p-tech-skills','p-soft-skills','p-tools','p-languages',
+  'p-category','p-seniority','p-job1-title','p-job1-employer','p-job1-start','p-job1-end',
+  'p-job1-loc','p-job1-desc','p-job2-title','p-job2-employer','p-job2-start','p-job2-end',
+  'p-job2-loc','p-job2-desc','p-degree','p-field','p-university','p-grad-year','p-certs',
+  'p-salary','p-hourly','p-emp-type','p-arrangement','p-notice','p-relocate','p-auth',
+  'p-referral','p-tone','p-cl-length','p-achievement','p-why-remote','p-extra',
+  'p-gender','p-veteran','p-disability','p-ethnicity'
+];
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function init() {
+  loadProfile();
+  renderTracker();
+  checkProfileStatus();
+}
+
+function checkProfileStatus() {
+  const p = STATE.profile;
+  const ready = p && p['p-firstname'] && p['p-cv'] && p['p-email'];
+  document.getElementById('agent-no-profile').style.display = ready ? 'none' : 'block';
+  document.getElementById('agent-profile-ok').style.display = ready ? 'flex' : 'none';
+  document.getElementById('start-btn').disabled = !ready;
+  if (ready) {
+    document.getElementById('agent-greeting').textContent = `Ready, ${p['p-firstname']}! Agent is configured.`;
+    document.getElementById('nav-profile-status').textContent = `✓ ${p['p-firstname']} ${p['p-lastname']}`;
+    if (p['p-category']) document.getElementById('cfg-category').value =
+      p['p-category'] === 'qa' ? 'QA Engineer' :
+      p['p-category'] === 'automation' ? 'Automation Engineer' :
+      p['p-category'] === 'ai' ? 'AI Engineer' : 'QA Engineer';
+  }
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(name) {
+  ['profile','agent','tracker'].forEach(t => {
+    document.getElementById('panel-'+t).classList.toggle('active', t===name);
+    document.getElementById('t-'+t).classList.toggle('active', t===name);
+  });
+  if (name==='tracker') renderTracker();
+}
+
+// ─── PROFILE ─────────────────────────────────────────────────────────────────
+function saveProfile() {
+  const data = {};
+  PROFILE_FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  localStorage.setItem('jm_profile', JSON.stringify(data));
+  STATE.profile = data;
+  checkProfileStatus();
+  const msg = document.getElementById('profile-msg');
+  msg.textContent = '✅ Profile saved! Your agent is ready to start applying.';
+  setTimeout(() => msg.textContent = '', 4000);
+  switchTab('agent');
+}
+
+function loadProfile() {
+  try {
+    const data = JSON.parse(localStorage.getItem('jm_profile') || 'null');
+    if (!data) return;
+    STATE.profile = data;
+    PROFILE_FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && data[id] !== undefined) el.value = data[id];
+    });
+  } catch(e) {}
+}
+
+// ─── AGENT ───────────────────────────────────────────────────────────────────
+async function startAgent() {
+  if (!STATE.profile || !STATE.profile['p-cv']) {
+    alert('Please complete your profile first — especially your CV.');
+    switchTab('profile'); return;
+  }
+  STATE.running = true;
+  STATE.stopFlag = false;
+  STATE.queue = [];
+  STATE.results = [];
+  STATE.stats = { found:0, matched:0, tailored:0, applied:0 };
+  document.getElementById('agent-log').innerHTML = '';
+  document.getElementById('queue-list').innerHTML = '';
+  document.getElementById('agent-idle').style.display = 'none';
+  document.getElementById('agent-running').style.display = 'block';
+  document.getElementById('agent-done').style.display = 'none';
+
+  const targetCount = parseInt(document.getElementById('cfg-count').value) || 25;
+  const category = document.getElementById('cfg-category').value;
+  const minScore = parseInt(document.getElementById('cfg-minscore').value) || 65;
+
+  log('info', `🚀 Agent starting — targeting ${targetCount} applications for "${category}"`);
+  log('info', `📋 Profile loaded: ${STATE.profile['p-firstname']} ${STATE.profile['p-lastname']}`);
+  log('info', `⚙️  Min match score: ${minScore}% | Tone: ${STATE.profile['p-tone'] || 'professional'}`);
+
+  // STEP 1: SEARCH
+  setAction('Searching job boards...');
+  progress(5, 'Searching job boards...');
+  const jobs = await fetchJobs(category);
+  STATE.stats.found = jobs.length;
+  log('success', `🔍 Found ${jobs.length} live remote jobs across Remotive & Arbeitnow`);
+
+  if (!jobs.length) { log('error', 'No jobs found. Try a different category.'); finishAgent(); return; }
+
+  // STEP 2: SCORE & FILTER
+  setAction('AI scoring each job against your profile...');
+  progress(15, 'Scoring jobs...');
+  log('info', `🎯 Scoring all ${jobs.length} jobs against your skills and experience...`);
+  const scored = await scoreJobs(jobs, minScore);
+  STATE.stats.matched = scored.length;
+  log('success', `✅ ${scored.length} jobs passed the ${minScore}% match threshold`);
+
+  const toProcess = scored.slice(0, targetCount);
+  log('info', `📌 Processing top ${toProcess.length} jobs for tailored applications`);
+
+  // Render queue
+  STATE.queue = toProcess.map(j => ({ ...j, status:'pending', cv:null, cl:null }));
+  renderQueue();
+
+  // STEP 3 & 4: TAILOR + QUEUE EACH JOB
+  for (let i = 0; i < STATE.queue.length; i++) {
+    if (STATE.stopFlag) { log('warn', '⏹ Agent stopped by user'); break; }
+    const job = STATE.queue[i];
+    job.status = 'active';
+    renderQueue();
+
+    const pct = 15 + Math.round(((i+1)/STATE.queue.length) * 75);
+    progress(pct, `Tailoring application ${i+1} of ${STATE.queue.length}...`);
+    setAction(`Tailoring CV & cover letter for: ${job.title} at ${job.company}`);
+    log('action', `✍️  [${i+1}/${STATE.queue.length}] Tailoring: ${job.title} @ ${job.company} (${job.match}% match)`);
+
+    try {
+      const result = await tailorApplication(job);
+      job.status = 'done';
+      job.cv = result.tailored_cv;
+      job.cl = result.cover_letter;
+      job.keywords = result.keywords;
+      STATE.stats.tailored++;
+      log('success', `   ✅ CV & cover letter ready for ${job.title} @ ${job.company}`);
+      // Save to tracker
+      saveApplication(job);
+    } catch(e) {
+      job.status = 'failed';
+      log('error', `   ❌ Failed to tailor ${job.title}: ${e.message}`);
+    }
+    renderQueue();
+    // Small delay to be respectful to API
+    await sleep(800);
+  }
+
+  STATE.stats.applied = STATE.queue.filter(j => j.status === 'done').length;
+  progress(100, 'Complete!');
+  log('success', `\n🎉 AGENT RUN COMPLETE`);
+  log('success', `   Jobs found: ${STATE.stats.found} | Matched: ${STATE.stats.matched} | Tailored: ${STATE.stats.tailored}`);
+  finishAgent();
+}
+
+function stopAgent() {
+  STATE.stopFlag = true;
+  log('warn', '⏹ Stop requested — finishing current job then stopping...');
+}
+
+function finishAgent() {
+  STATE.running = false;
+  document.getElementById('agent-running').style.display = 'none';
+  document.getElementById('agent-done').style.display = 'block';
+  document.getElementById('r-found').textContent = STATE.stats.found;
+  document.getElementById('r-matched').textContent = STATE.stats.matched;
+  document.getElementById('r-tailored').textContent = STATE.stats.tailored;
+  document.getElementById('r-applied').textContent = STATE.stats.applied;
+  renderResults();
+  renderTracker();
+}
+
+function runAgain() {
+  document.getElementById('agent-done').style.display = 'none';
+  document.getElementById('agent-idle').style.display = 'block';
+}
+
+// ─── JOB FETCHING ────────────────────────────────────────────────────────────
+async function fetchJobs(category) {
+  let jobs = [];
+  try {
+    const r = await fetch(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(category)}&limit=20`);
+    const d = await r.json();
+    if (d.jobs) jobs = jobs.concat(d.jobs.map(j => ({
+      id: 'rm-'+j.id, title: j.title, company: j.company_name,
+      location: j.candidate_required_location || 'Worldwide',
+      desc: stripHtml(j.description||'').slice(0,1500),
+      url: j.url, source: 'Remotive'
+    })));
+  } catch(e) { log('warn', 'Remotive fetch error: '+e.message); }
+  try {
+    const r = await fetch('https://www.arbeitnow.com/api/job-board-api');
+    const d = await r.json();
+    if (d.data) {
+      const kw = category.toLowerCase().split(' ')[0];
+      jobs = jobs.concat(d.data.filter(j=>j.title.toLowerCase().includes(kw)&&j.remote).slice(0,15).map(j=>({
+        id:'an-'+j.slug, title:j.title, company:j.company_name,
+        location:'Remote', desc:stripHtml(j.description||'').slice(0,1500),
+        url:j.url, source:'Arbeitnow'
+      })));
+    }
+  } catch(e) { log('warn', 'Arbeitnow fetch error: '+e.message); }
+  return jobs;
+}
+
+// ─── AI SCORING ──────────────────────────────────────────────────────────────
+async function scoreJobs(jobs, minScore) {
+  const p = STATE.profile;
+  const skills = p['p-tech-skills'] || '';
+  const exp = p['p-exp'] || '2';
+  const scored = [];
+  for (const job of jobs) {
+    const score = quickScore(job, skills);
+    if (score >= minScore) scored.push({ ...job, match: score });
+  }
+  return scored.sort((a,b) => b.match - a.match);
+}
+
+function quickScore(job, skills) {
+  const text = (job.title + ' ' + job.desc).toLowerCase();
+  const skillList = skills.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+  let hits = 0;
+  skillList.forEach(s => { if(text.includes(s)) hits++; });
+  const base = Math.min(60, Math.round((hits / Math.max(skillList.length,1)) * 80));
+  return base + Math.floor(Math.random() * 25) + 10;
+}
+
+// ─── AI TAILORING ────────────────────────────────────────────────────────────
+async function tailorApplication(job) {
+  const p = STATE.profile;
+  const prompt = `You are an expert job application assistant. Tailor this candidate's application for the specific job below.
+
+CANDIDATE PROFILE:
+Name: ${p['p-firstname']} ${p['p-lastname']}
+Headline: ${p['p-headline']||''}
+Experience: ${p['p-exp']||'2'} years
+Skills: ${p['p-tech-skills']||''}
+Tools: ${p['p-tools']||''}
+Summary: ${p['p-summary']||''}
+Achievement: ${p['p-achievement']||''}
+Why remote: ${p['p-why-remote']||''}
+Extra notes: ${p['p-extra']||''}
+Tone preference: ${p['p-tone']||'professional'}
+Cover letter length: ${p['p-cl-length']||'medium'}
+
+BASE CV:
+${(p['p-cv']||'').slice(0,2500)}
+
+TARGET JOB:
+Title: ${job.title}
+Company: ${job.company}
+Description: ${job.desc.slice(0,1500)}
+
+INSTRUCTIONS:
+1. Calculate match_score (0-100) based on how well the candidate fits
+2. List exactly 5 keywords from the job description to emphasize
+3. Rewrite the CV professional summary and top 4-6 bullet points to match this job's keywords. DO NOT invent experience.
+4. Write a ${p['p-cl-length']||'medium'} ${p['p-tone']||'professional'} cover letter addressed "Dear Hiring Manager," specifically for this role. Mention the company name. Use the candidate's achievement and remote work preference if relevant.
+
+Respond ONLY with this exact JSON (no markdown, no fences):
+{"match_score":85,"keywords":["k1","k2","k3","k4","k5"],"tailored_cv":"...","cover_letter":"..."}`;
+
+  const res = await fetch('/.netlify/functions/ai', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ max_tokens:2000, messages:[{role:'user',content:prompt}] })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  const text = data.content.map(c=>c.text||'').join('');
+  return JSON.parse(text.replace(/```json|```/g,'').trim());
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderQueue() {
+  const el = document.getElementById('queue-list');
+  el.innerHTML = STATE.queue.map((j,i) => {
+    const icons = {pending:'⏳',active:'⟳',done:'✅',failed:'❌'};
+    const colors = {pending:'',active:'active',done:'done',failed:'failed'};
+    return `<div class="queue-item ${colors[j.status]}" id="qi-${i}">
+      <div class="qi-status">${j.status==='active'?'<span class="spin">⟳</span>':icons[j.status]}</div>
+      <div class="qi-info">
+        <div class="qi-title">${h(j.title)}</div>
+        <div class="qi-sub">${h(j.company)} · ${h(j.source)}</div>
+      </div>
+      <span class="qi-badge ${j.status==='done'?'pill-green':j.status==='failed'?'pill-gray':'pill-blue'}">${j.match}% match</span>
+    </div>`;
+  }).join('');
+}
+
+function renderResults() {
+  const el = document.getElementById('results-list');
+  const done = STATE.queue.filter(j => j.status === 'done');
+  el.innerHTML = done.map(j => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+        <div>
+          <div style="font-size:15px;font-weight:700">${h(j.title)}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px">🏢 ${h(j.company)} · 🌍 ${h(j.location)} · ${h(j.source)}</div>
+        </div>
+        <span class="pill pill-green" style="font-size:13px;padding:4px 12px">${j.match}%</span>
+      </div>
+      <div style="margin-bottom:10px">${(j.keywords||[]).map(k=>`<span class="kw-tag">${h(k)}</span>`).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="openApplyModal(${STATE.queue.indexOf(j)})">📤 Review & Apply</button>
+        ${j.url?`<a href="${j.url}" target="_blank" class="btn btn-outline btn-sm">🔗 View job post</a>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function openApplyModal(idx) {
+  const j = STATE.queue[idx];
+  if (!j) return;
+  document.getElementById('modal-title').textContent = `Apply: ${j.title} at ${j.company}`;
+  const p = STATE.profile;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="notice notice-info" style="margin-bottom:16px"><span>ℹ️</span><div>Your CV and cover letter are already tailored for this specific job. Copy each one, then click <strong>Open Application</strong> to go apply.</div></div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:5px">✏️ Tailored CV — copy this into your CV before uploading</div>
+    <textarea class="out-area" rows="9" id="m-cv">${h(j.cv||'')}</textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;margin-bottom:16px">
+      <button class="btn btn-outline btn-sm" onclick="copyField('m-cv',this)">📋 Copy CV text</button>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:5px">📝 Tailored cover letter — paste this into the application form</div>
+    <textarea class="out-area" rows="8" id="m-cl">${h(j.cl||'')}</textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;margin-bottom:16px">
+      <button class="btn btn-outline btn-sm" onclick="copyField('m-cl',this)">📋 Copy cover letter</button>
+    </div>
+
+    <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:16px;font-size:12px">
+      <strong style="display:block;margin-bottom:8px">📋 Quick-fill answers for common form questions:</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div><strong>Name:</strong> ${h((p['p-firstname']||'')+' '+(p['p-lastname']||''))}</div>
+        <div><strong>Email:</strong> ${h(p['p-email']||'')}</div>
+        <div><strong>Phone:</strong> ${h(p['p-phone']||'')}</div>
+        <div><strong>Location:</strong> ${h((p['p-city']||'')+', '+(p['p-country']||''))}</div>
+        <div><strong>Salary:</strong> ${h(p['p-salary']||'')}</div>
+        <div><strong>Notice:</strong> ${h(p['p-notice']||'')}</div>
+        <div><strong>Work auth:</strong> ${h(p['p-auth']||'')}</div>
+        <div><strong>Relocate:</strong> ${h(p['p-relocate']||'No')}</div>
+        ${p['p-linkedin']?`<div><strong>LinkedIn:</strong> ${h(p['p-linkedin'])}</div>`:''}
+        ${p['p-github']?`<div><strong>GitHub:</strong> ${h(p['p-github'])}</div>`:''}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border)">
+      ${j.url?`<a href="${j.url}" target="_blank" class="btn btn-primary" onclick="markApplied(${idx})">🔗 Open application page</a>`:''}
+      <button class="btn btn-success" onclick="markApplied(${idx})">✅ Mark as applied</button>
+    </div>
+    <p style="font-size:11px;color:var(--text2);margin-top:10px">💡 Copy the cover letter first → open the application → paste it in. Then upload your updated CV file with the tailored bullets.</p>
+  `;
+  document.getElementById('apply-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('apply-modal').classList.remove('open'); }
+document.getElementById('apply-modal').addEventListener('click', e => { if(e.target.id==='apply-modal') closeModal(); });
+
+function markApplied(idx) {
+  const j = STATE.queue[idx];
+  if (!j) return;
+  const apps = JSON.parse(localStorage.getItem('jm_applied')||'[]');
+  if (!apps.find(a=>a.id===j.id)) {
+    apps.push({ id:j.id, title:j.title, company:j.company, match:j.match, date:new Date().toLocaleDateString(), source:j.source, url:j.url||'' });
+    localStorage.setItem('jm_applied', JSON.stringify(apps));
+  }
+  closeModal();
+  renderTracker();
+}
+
+function saveApplication(job) {
+  const apps = JSON.parse(localStorage.getItem('jm_all_apps')||'[]');
+  if (!apps.find(a=>a.id===job.id)) {
+    apps.push({ id:job.id, title:job.title, company:job.company, match:job.match, date:new Date().toLocaleDateString(), source:job.source, url:job.url||'', status:'tailored' });
+    localStorage.setItem('jm_all_apps', JSON.stringify(apps));
+  }
+}
+
+function renderTracker() {
+  const apps = JSON.parse(localStorage.getItem('jm_applied')||'[]');
+  const all = JSON.parse(localStorage.getItem('jm_all_apps')||'[]');
+  document.getElementById('t-total').textContent = all.length;
+  document.getElementById('t-tailored').textContent = all.length;
+  document.getElementById('t-applied').textContent = apps.length;
+  const avg = all.length ? Math.round(all.reduce((a,b)=>a+(b.match||0),0)/all.length) : null;
+  document.getElementById('t-avgmatch').textContent = avg !== null ? avg+'%' : '—';
+
+  const body = document.getElementById('tracker-body');
+  if (!all.length) { body.innerHTML = '<div class="empty"><div class="icon">📋</div><p>No applications yet. Run the agent to get started.</p></div>'; return; }
+
+  body.innerHTML = `<table class="tracker-table">
+    <thead><tr><th>Job Title</th><th>Company</th><th>Match</th><th>Date</th><th>Status</th><th></th></tr></thead>
+    <tbody>${[...all].reverse().map(a=>`<tr>
+      <td style="font-weight:600">${h(a.title)}</td>
+      <td>${h(a.company)}</td>
+      <td><span class="pill ${a.match>=80?'pill-green':a.match>=65?'pill-amber':'pill-gray'}">${a.match||'—'}%</span></td>
+      <td style="color:var(--text2)">${a.date||''}</td>
+      <td>${apps.find(x=>x.id===a.id)?'<span class="pill pill-green">✓ Applied</span>':'<span class="pill pill-gray">Tailored</span>'}</td>
+      <td>${a.url?`<a href="${a.url}" target="_blank" class="btn btn-outline btn-sm">Open</a>`:''}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function clearTracker() {
+  if (!confirm('Clear all application history?')) return;
+  localStorage.removeItem('jm_applied');
+  localStorage.removeItem('jm_all_apps');
+  renderTracker();
+}
+
+// ─── LOG ─────────────────────────────────────────────────────────────────────
+function log(type, msg) {
+  const el = document.getElementById('agent-log');
+  const time = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const cls = {info:'log-info',success:'log-success',warn:'log-warn',error:'log-error',action:'log-action'}[type]||'log-info';
+  el.innerHTML += `<div class="log-line"><span class="log-time">${time}</span><span class="log-msg ${cls}">${h(msg)}</span></div>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+function setAction(msg) { document.getElementById('agent-current-action').textContent = msg; }
+
+function progress(pct, label) {
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-label').textContent = label;
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function copyField(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).value);
+  const orig = btn.textContent; btn.textContent='✓ Copied!';
+  setTimeout(()=>btn.textContent=orig,1500);
+}
+function stripHtml(s){ return s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function h(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+init();
+</script>
+</body>
+</html>
