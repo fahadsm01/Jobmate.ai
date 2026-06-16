@@ -1,2 +1,0 @@
-# Jobmate.ai
-Jobmate.ai
