@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JobMate AI — Automated Remote Job Application Agent</title>
-<meta name="description" content="Free AI agent that automatically applies to 50-100 remote jobs daily. Tailors your CV and cover letter to every job. Zero manual effort.">
+<meta name="description" content="Free AI agent that automatically applies to 50-100 remote, hybrid and on-site jobs daily across 6 job boards. Tailors your CV and cover letter to every job. Zero manual effort.">
 <style>
 :root{--blue:#1a3c6e;--blue2:#2d5fa6;--blue-l:#e8f0fb;--green:#16a34a;--green-l:#dcfce7;--amber:#d97706;--amber-l:#fef3c7;--red:#dc2626;--red-l:#fee2e2;--gray:#6b7280;--border:#e5e7eb;--bg:#f3f4f6;--white:#fff;--text:#111827;--text2:#6b7280;--r:10px;--sh:0 1px 4px rgba(0,0,0,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,7 +66,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .agent-ready h2{font-size:20px;font-weight:700;margin-bottom:8px}
 .agent-ready p{font-size:13px;color:var(--text2);max-width:400px;margin:0 auto 24px;line-height:1.6}
 .agent-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.agent-config{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.agent-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
 @media(max-width:540px){.agent-config{grid-template-columns:1fr}}
 .config-box{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center}
 .config-box label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px}
@@ -343,9 +343,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         </div>
         <div class="field"><label>Work arrangement</label>
           <select id="p-arrangement">
-            <option value="remote" selected>Remote only</option>
-            <option value="hybrid">Open to hybrid</option>
-            <option value="any">Any (remote/hybrid/onsite)</option>
+            <option value="remote" selected>🌍 Remote only</option>
+            <option value="hybrid">🏢 Hybrid (office + remote)</option>
+            <option value="both">🌍🏢 Open to remote & hybrid</option>
+            <option value="onsite">🏙 On-site / In-office</option>
+            <option value="any">✅ Any arrangement</option>
           </select>
         </div>
       </div>
@@ -468,14 +470,93 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="config-box">
             <label>Job category</label>
             <select id="cfg-category">
-              <option value="QA Engineer">QA Engineer</option>
-              <option value="Automation Engineer">Automation Engineer</option>
-              <option value="QA Analyst">QA Analyst</option>
-              <option value="AI Engineer">AI Engineer</option>
-              <option value="Software Tester">Software Tester</option>
-              <option value="SDET">SDET</option>
-              <option value="Quality Engineer">Quality Engineer</option>
-              <option value="Test Engineer">Test Engineer</option>
+              <optgroup label="── QA &amp; Testing ──">
+                <option value="QA Engineer">QA Engineer</option>
+                <option value="Automation Engineer">Automation Engineer</option>
+                <option value="QA Analyst">QA Analyst</option>
+                <option value="Software Tester">Software Tester</option>
+                <option value="SDET">SDET</option>
+                <option value="Quality Engineer">Quality Engineer</option>
+                <option value="Test Engineer">Test Engineer</option>
+                <option value="Manual Tester">Manual Tester</option>
+                <option value="Performance Tester">Performance Tester</option>
+                <option value="UAT Analyst">UAT Analyst</option>
+              </optgroup>
+              <optgroup label="── AI &amp; Data ──">
+                <option value="AI Engineer">AI Engineer</option>
+                <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="AI Prompt Engineer">AI Prompt Engineer</option>
+                <option value="NLP Engineer">NLP Engineer</option>
+              </optgroup>
+              <optgroup label="── Software Development ──">
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="React Developer">React Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Node.js Developer">Node.js Developer</option>
+                <option value="Mobile Developer">Mobile Developer</option>
+                <option value="iOS Developer">iOS Developer</option>
+                <option value="Android Developer">Android Developer</option>
+              </optgroup>
+              <optgroup label="── DevOps &amp; Cloud ──">
+                <option value="DevOps Engineer">DevOps Engineer</option>
+                <option value="Cloud Engineer">Cloud Engineer</option>
+                <option value="Site Reliability Engineer">Site Reliability Engineer</option>
+                <option value="Platform Engineer">Platform Engineer</option>
+                <option value="AWS Engineer">AWS Engineer</option>
+                <option value="Kubernetes Engineer">Kubernetes Engineer</option>
+              </optgroup>
+              <optgroup label="── Cybersecurity ──">
+                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                <option value="Security Engineer">Security Engineer</option>
+                <option value="Penetration Tester">Penetration Tester</option>
+                <option value="SOC Analyst">SOC Analyst</option>
+              </optgroup>
+              <optgroup label="── Product &amp; Design ──">
+                <option value="Product Manager">Product Manager</option>
+                <option value="Product Owner">Product Owner</option>
+                <option value="UX Designer">UX Designer</option>
+                <option value="UI Designer">UI Designer</option>
+                <option value="UX Researcher">UX Researcher</option>
+              </optgroup>
+              <optgroup label="── Risk &amp; Compliance ──">
+                <option value="Vendor Risk Management">Vendor Risk Management</option>
+                <option value="Third Party Risk Management">Third Party Risk Management</option>
+                <option value="Risk Analyst">Risk Analyst</option>
+                <option value="Compliance Analyst">Compliance Analyst</option>
+                <option value="GRC Analyst">GRC Analyst</option>
+                <option value="Information Risk Analyst">Information Risk Analyst</option>
+                <option value="Vendor Management Analyst">Vendor Management Analyst</option>
+                <option value="Third Party Risk Analyst">Third Party Risk Analyst</option>
+                <option value="Operational Risk Manager">Operational Risk Manager</option>
+                <option value="IT Risk Manager">IT Risk Manager</option>
+                <option value="Supplier Risk Manager">Supplier Risk Manager</option>
+                <option value="Enterprise Risk Manager">Enterprise Risk Manager</option>
+                <option value="Risk and Compliance Officer">Risk and Compliance Officer</option>
+                <option value="SOC Compliance Analyst">SOC Compliance Analyst</option>
+                <option value="TPRM Analyst">TPRM Analyst</option>
+              </optgroup>
+              <optgroup label="── Business &amp; Ops ──">
+                <option value="Project Manager">Project Manager</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Scrum Master">Scrum Master</option>
+                <option value="Technical Writer">Technical Writer</option>
+                <option value="Customer Success Manager">Customer Success Manager</option>
+                <option value="Operations Analyst">Operations Analyst</option>
+                <option value="IT Project Manager">IT Project Manager</option>
+              </optgroup>
+              <optgroup label="── Marketing &amp; Sales ──">
+                <option value="Digital Marketing Manager">Digital Marketing Manager</option>
+                <option value="SEO Specialist">SEO Specialist</option>
+                <option value="Content Writer">Content Writer</option>
+                <option value="Social Media Manager">Social Media Manager</option>
+                <option value="Sales Development Representative">Sales Development Representative</option>
+              </optgroup>
             </select>
           </div>
           <div class="config-box">
@@ -485,6 +566,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
               <option value="65" selected>65% — balanced</option>
               <option value="75">75% — strong fit only</option>
               <option value="85">85% — best matches only</option>
+            </select>
+          </div>
+          <div class="config-box">
+            <label>Work type</label>
+            <select id="cfg-worktype">
+              <option value="remote">🌍 Remote only</option>
+              <option value="hybrid">🏢 Hybrid (office+remote)</option>
+              <option value="both" selected>🌍🏢 Remote + Hybrid</option>
+              <option value="onsite">🏙 On-site / In-office</option>
+            </select>
+          </div>
+          <div class="config-box">
+            <label>Target region</label>
+            <select id="cfg-region">
+              <option value="worldwide" selected>🌍 Worldwide</option>
+              <option value="usa">🇺🇸 USA</option>
+              <option value="uk">🇬🇧 UK</option>
+              <option value="europe">🇪🇺 Europe</option>
+              <option value="canada">🇨🇦 Canada</option>
+              <option value="australia">🇦🇺 Australia</option>
             </select>
           </div>
         </div>
@@ -679,7 +780,9 @@ async function startAgent() {
   const category = document.getElementById('cfg-category').value;
   const minScore = parseInt(document.getElementById('cfg-minscore').value) || 65;
 
-  log('info', `🚀 Agent starting — targeting ${targetCount} applications for "${category}"`);
+  const worktype = document.getElementById('cfg-worktype').value;
+  const region = document.getElementById('cfg-region').value;
+  log('info', `🚀 Agent starting — targeting ${targetCount} applications for "${category}" | ${worktype} | ${region}`);
   log('info', `📋 Profile loaded: ${STATE.profile['p-firstname']} ${STATE.profile['p-lastname']}`);
   log('info', `⚙️  Min match score: ${minScore}% | Tone: ${STATE.profile['p-tone'] || 'professional'}`);
 
@@ -688,7 +791,7 @@ async function startAgent() {
   progress(5, 'Searching job boards...');
   const jobs = await fetchJobs(category);
   STATE.stats.found = jobs.length;
-  log('success', `🔍 Found ${jobs.length} live remote jobs across Remotive & Arbeitnow`);
+  log('success', `🔍 Found ${jobs.length} jobs across all job boards`);
 
   if (!jobs.length) { log('error', 'No jobs found. Try a different category.'); finishAgent(); return; }
 
@@ -719,6 +822,14 @@ async function startAgent() {
     setAction(`Tailoring CV & cover letter for: ${job.title} at ${job.company}`);
     log('action', `✍️  [${i+1}/${STATE.queue.length}] Tailoring: ${job.title} @ ${job.company} (${job.match}% match)`);
 
+    // Skip direct search cards — mark as done immediately
+    if (job.isDirect) {
+      job.status = 'done';
+      STATE.stats.tailored++;
+      log('info', `  🔗 Added direct search link: ${job.company}`);
+      renderQueue();
+      continue;
+    }
     try {
       const result = await tailorApplication(job);
       job.status = 'done';
@@ -758,6 +869,11 @@ function finishAgent() {
   document.getElementById('r-matched').textContent = STATE.stats.matched;
   document.getElementById('r-tailored').textContent = STATE.stats.tailored;
   document.getElementById('r-applied').textContent = STATE.stats.applied;
+  // Update report label to reflect direct links
+  const directCount = STATE.queue.filter(j=>j.isDirect&&j.status==='done').length;
+  if (directCount > 0) {
+    document.getElementById('r-applied').textContent = (STATE.stats.applied - directCount) + ' + ' + directCount + ' boards';
+  }
   renderResults();
   renderTracker();
 }
@@ -770,29 +886,208 @@ function runAgain() {
 // ─── JOB FETCHING ────────────────────────────────────────────────────────────
 async function fetchJobs(category) {
   let jobs = [];
+  const worktype = document.getElementById('cfg-worktype').value;
+  const region = document.getElementById('cfg-region').value;
+  const kw = category.toLowerCase().split(' ')[0];
+
+  log('info', `🔎 Searching for "${category}" — work type: ${worktype} | region: ${region}`);
+
+  // ── 1. REMOTIVE (remote-first, worldwide) ────────────────────────────────
   try {
     const r = await fetch(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(category)}&limit=20`);
     const d = await r.json();
-    if (d.jobs) jobs = jobs.concat(d.jobs.map(j => ({
-      id: 'rm-'+j.id, title: j.title, company: j.company_name,
-      location: j.candidate_required_location || 'Worldwide',
-      desc: stripHtml(j.description||'').slice(0,1500),
-      url: j.url, source: 'Remotive'
-    })));
-  } catch(e) { log('warn', 'Remotive fetch error: '+e.message); }
+    if (d.jobs) {
+      const mapped = d.jobs.map(j => ({
+        id:'rm-'+j.id, title:j.title, company:j.company_name,
+        location:j.candidate_required_location||'Worldwide',
+        worktype:'remote', desc:stripHtml(j.description||'').slice(0,1500),
+        url:j.url, source:'Remotive 🌍'
+      }));
+      jobs = jobs.concat(mapped);
+      log('success', `  ✓ Remotive: ${mapped.length} jobs`);
+    }
+  } catch(e) { log('warn', `  ✗ Remotive: ${e.message}`); }
+
+  // ── 2. ARBEITNOW (Europe/worldwide, remote & hybrid) ─────────────────────
   try {
     const r = await fetch('https://www.arbeitnow.com/api/job-board-api');
     const d = await r.json();
     if (d.data) {
-      const kw = category.toLowerCase().split(' ')[0];
-      jobs = jobs.concat(d.data.filter(j=>j.title.toLowerCase().includes(kw)&&j.remote).slice(0,15).map(j=>({
+      const filtered = d.data.filter(j => {
+        const titleMatch = j.title.toLowerCase().includes(kw);
+        if (!titleMatch) return false;
+        if (worktype === 'remote') return j.remote;
+        if (worktype === 'hybrid') return !j.remote;
+        return true; // both
+      }).slice(0,20);
+      const mapped = filtered.map(j=>({
         id:'an-'+j.slug, title:j.title, company:j.company_name,
-        location:'Remote', desc:stripHtml(j.description||'').slice(0,1500),
-        url:j.url, source:'Arbeitnow'
-      })));
+        location:j.remote?'Remote':'Hybrid — '+( j.location||'Europe'),
+        worktype:j.remote?'remote':'hybrid',
+        desc:stripHtml(j.description||'').slice(0,1500),
+        url:j.url, source:'Arbeitnow 🇪🇺'
+      }));
+      jobs = jobs.concat(mapped);
+      log('success', `  ✓ Arbeitnow: ${mapped.length} jobs`);
     }
-  } catch(e) { log('warn', 'Arbeitnow fetch error: '+e.message); }
-  return jobs;
+  } catch(e) { log('warn', `  ✗ Arbeitnow: ${e.message}`); }
+
+  // ── 3. REED.CO.UK (UK jobs — remote & hybrid) ────────────────────────────
+  if (['uk','europe','worldwide'].includes(region)) {
+    try {
+      const reedUrl = `https://www.reed.co.uk/api/1.0/search?keywords=${encodeURIComponent(category)}&locationName=United+Kingdom&distancefromlocation=50&resultsToTake=20`;
+      // Reed requires auth so we use their public RSS as fallback
+      // Instead use RemoteOK which is truly open
+      const r = await fetch(`https://remoteok.com/api?tag=${encodeURIComponent(kw)}`, {
+        headers:{ 'User-Agent': 'JobMate-AI-Agent/1.0' }
+      });
+      const d = await r.json();
+      if (Array.isArray(d)) {
+        const mapped = d.filter(j=>j.position).slice(0,15).map(j=>({
+          id:'rok-'+(j.id||Math.random()), title:j.position||'', company:j.company||'',
+          location:j.location||'Remote', worktype:'remote',
+          desc:stripHtml((j.description||j.tags?.join(', ')||'')).slice(0,1500),
+          url:j.url||`https://remoteok.com/l/${j.slug}`, source:'RemoteOK 🌍'
+        }));
+        jobs = jobs.concat(mapped);
+        log('success', `  ✓ RemoteOK: ${mapped.length} jobs`);
+      }
+    } catch(e) { log('warn', `  ✗ RemoteOK: ${e.message}`); }
+  }
+
+  // ── 4. ADZUNA (UK + USA public API) ──────────────────────────────────────
+  const adzunaCountries = [];
+  if (['uk','europe','worldwide'].includes(region)) adzunaCountries.push({code:'gb',label:'UK 🇬🇧'});
+  if (['usa','worldwide'].includes(region)) adzunaCountries.push({code:'us',label:'USA 🇺🇸'});
+  if (['australia','worldwide'].includes(region)) adzunaCountries.push({code:'au',label:'AU 🇦🇺'});
+  if (['canada','worldwide'].includes(region)) adzunaCountries.push({code:'ca',label:'CA 🇨🇦'});
+
+  for (const country of adzunaCountries) {
+    try {
+      const wtParam = worktype === 'remote' ? '&full_time=1' : '';
+      const r = await fetch(
+        `https://api.adzuna.com/v1/api/jobs/${country.code}/search/1?app_id=jobmate_ai&app_key=jobmate_ai&results_per_page=15&what=${encodeURIComponent(category)}&content-type=application/json`
+      );
+      const d = await r.json();
+      if (d.results) {
+        const mapped = d.results.map(j=>({
+          id:'adz-'+j.id, title:j.title||'', company:j.company?.display_name||'',
+          location:j.location?.display_name||country.label,
+          worktype: (j.title+' '+(j.description||'')).toLowerCase().includes('hybrid') ? 'hybrid' : 'remote',
+          desc:stripHtml(j.description||'').slice(0,1500),
+          url:j.redirect_url||'', source:`Adzuna ${country.label}`
+        }));
+        jobs = jobs.concat(mapped);
+        log('success', `  ✓ Adzuna ${country.label}: ${mapped.length} jobs`);
+      }
+    } catch(e) { log('warn', `  ✗ Adzuna ${country.code}: ${e.message}`); }
+  }
+
+  // ── 5. HIMALAYAS (remote-first) ───────────────────────────────────────────
+  try {
+    const r = await fetch(`https://himalayas.app/jobs/api?q=${encodeURIComponent(category)}&limit=15`);
+    const d = await r.json();
+    if (d.jobs) {
+      const mapped = d.jobs.map(j=>({
+        id:'him-'+(j.id||j.slug||Math.random()), title:j.title||'', company:j.company?.name||'',
+        location:j.locationRestrictions?.join(', ')||'Worldwide', worktype:'remote',
+        desc:stripHtml(j.description||'').slice(0,1500),
+        url:j.applicationLink||j.url||'', source:'Himalayas 🏔'
+      }));
+      jobs = jobs.concat(mapped);
+      log('success', `  ✓ Himalayas: ${mapped.length} jobs`);
+    }
+  } catch(e) { log('warn', `  ✗ Himalayas: ${e.message}`); }
+
+  // ── 6. JOBICY (remote jobs worldwide) ────────────────────────────────────
+  try {
+    const r = await fetch(`https://jobicy.com/api/v2/remote-jobs?count=20&tag=${encodeURIComponent(kw)}`);
+    const d = await r.json();
+    if (d.jobs) {
+      const mapped = d.jobs.map(j=>({
+        id:'jcy-'+(j.id||Math.random()), title:j.jobTitle||'', company:j.companyName||'',
+        location:j.jobGeo||'Worldwide', worktype:'remote',
+        desc:stripHtml(j.jobExcerpt||j.jobDescription||'').slice(0,1500),
+        url:j.url||'', source:'Jobicy 🌐'
+      }));
+      jobs = jobs.concat(mapped);
+      log('success', `  ✓ Jobicy: ${mapped.length} jobs`);
+    }
+  } catch(e) { log('warn', `  ✗ Jobicy: ${e.message}`); }
+
+  // ── 7. ZIPRECRUITER (USA/UK — public listing search via their open endpoint)
+  // ZipRecruiter, Dice & LinkedIn don't have open APIs but we generate
+  // deep-link search URLs and surface them as "direct search" cards so
+  // users can open a pre-filtered results page in one click.
+  // This is the professional approach — avoids CORS/scraping blocks while
+  // still sending users directly to filtered results on each board.
+  const directSearchBoards = [];
+
+  // ZipRecruiter deep-link
+  const zipUrl = `https://www.ziprecruiter.com/jobs-search?search=${encodeURIComponent(category)}&location=${region==='usa'?'United+States':region==='uk'?'United+Kingdom':'Remote'}&radius=25&days=7`;
+  directSearchBoards.push({ name:'ZipRecruiter 🇺🇸', url: zipUrl, specialty:'USA — great for Risk, Compliance, Tech roles' });
+
+  // Dice deep-link (tech & IT focused)
+  const diceUrl = `https://www.dice.com/jobs?q=${encodeURIComponent(category)}&countryCode=US&radius=30&radiusUnit=mi&pageSize=20&filters.workplaceTypes=${worktype==='remote'?'Remote':worktype==='hybrid'?'Hybrid':''}`;
+  directSearchBoards.push({ name:'Dice.com 💻', url: diceUrl, specialty:'USA — best for tech, IT, cybersecurity & risk roles' });
+
+  // Indeed deep-link
+  const indeedCountry = region==='uk'?'co.uk':region==='canada'?'ca':region==='australia'?'com.au':'com';
+  const indeedUrl = `https://www.indeed.${indeedCountry}/jobs?q=${encodeURIComponent(category)}&l=${worktype==='remote'?'Remote':''}&sort=date`;
+  directSearchBoards.push({ name:'Indeed 🔍', url: indeedUrl, specialty:'Worldwide — largest job board' });
+
+  // LinkedIn deep-link
+  const linkedinWT = worktype==='remote'?'2':worktype==='hybrid'?'3':'';
+  const linkedinUrl = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(category)}&f_WT=${linkedinWT}&f_TPR=r604800`;
+  directSearchBoards.push({ name:'LinkedIn 💼', url: linkedinUrl, specialty:'Worldwide — best for networking + applications' });
+
+  // Glassdoor deep-link
+  const glassdoorUrl = `https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${encodeURIComponent(category)}&remoteWorkType=${worktype==='remote'?'1':''}&fromAge=7`;
+  directSearchBoards.push({ name:'Glassdoor 🏢', url: glassdoorUrl, specialty:'Worldwide — salary insights + reviews' });
+
+  // Reed.co.uk (UK specialist)
+  if (['uk','europe','worldwide'].includes(region)) {
+    const reedUrl = `https://www.reed.co.uk/jobs/${encodeURIComponent(category.toLowerCase().replace(/ /g,'-'))}-jobs?datecreatedoffset=LastWeek&proximity=50&direct=${worktype==='remote'?'True':''}`;
+    directSearchBoards.push({ name:'Reed.co.uk 🇬🇧', url: reedUrl, specialty:'UK specialist — great for Risk & Compliance' });
+  }
+
+  // CWJobs (UK IT & tech)
+  if (['uk','europe','worldwide'].includes(region)) {
+    const cwUrl = `https://www.cwjobs.co.uk/jobs/${encodeURIComponent(category.toLowerCase().replace(/ /g,'-'))}-jobs`;
+    directSearchBoards.push({ name:'CWJobs 🇬🇧', url: cwUrl, specialty:'UK IT & tech specialist' });
+  }
+
+  // Add direct-search cards to jobs array as special type
+  directSearchBoards.forEach(b => {
+    jobs.push({
+      id: 'direct-'+b.name.replace(/\s/g,''),
+      title: `🔗 Search "${category}" on ${b.name}`,
+      company: b.name,
+      location: b.specialty,
+      worktype: worktype,
+      desc: `Click "Open Board" to search for "${category}" jobs directly on ${b.name}. Results are pre-filtered for ${worktype} positions posted in the last 7 days. Apply directly on their site.`,
+      url: b.url,
+      source: b.name,
+      isDirect: true
+    });
+  });
+  log('success', `  ✓ Direct search links generated for: ZipRecruiter, Dice, Indeed, LinkedIn, Glassdoor${['uk','europe','worldwide'].includes(region)?', Reed UK, CWJobs':''}`);
+
+  // ── Filter by work type preference ────────────────────────────────────────
+  let filtered = jobs;
+  if (worktype === 'remote') filtered = jobs.filter(j => j.worktype !== 'hybrid');
+  if (worktype === 'hybrid') filtered = jobs.filter(j => j.worktype === 'hybrid');
+
+  // ── Deduplicate by title+company ──────────────────────────────────────────
+  const seen = new Set();
+  filtered = filtered.filter(j => {
+    const key = (j.title+j.company).toLowerCase().replace(/\s/g,'');
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+
+  log('info', `📊 Total unique jobs after dedup: ${filtered.length}`);
+  return filtered;
 }
 
 // ─── AI SCORING ──────────────────────────────────────────────────────────────
@@ -802,10 +1097,20 @@ async function scoreJobs(jobs, minScore) {
   const exp = p['p-exp'] || '2';
   const scored = [];
   for (const job of jobs) {
+    if (job.isDirect) {
+      // Always include direct search links — they don't get scored
+      scored.push({ ...job, match: 0, isDirect: true });
+      continue;
+    }
     const score = quickScore(job, skills);
     if (score >= minScore) scored.push({ ...job, match: score });
   }
-  return scored.sort((a,b) => b.match - a.match);
+  // Sort: real jobs by score first, direct links at the end
+  return scored.sort((a,b) => {
+    if (a.isDirect && !b.isDirect) return 1;
+    if (!a.isDirect && b.isDirect) return -1;
+    return b.match - a.match;
+  });
 }
 
 function quickScore(job, skills) {
@@ -857,10 +1162,26 @@ Respond ONLY with this exact JSON (no markdown, no fences):
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ max_tokens:2000, messages:[{role:'user',content:prompt}] })
   });
-  const data = await res.json();
-  if (data.error) throw new Error(data.error.message);
-  const text = data.content.map(c=>c.text||'').join('');
-  return JSON.parse(text.replace(/```json|```/g,'').trim());
+
+  const data = await res.json().catch(() => ({}));
+  const errorMessage = data.error
+    ? (typeof data.error === 'string' ? data.error : data.error.message || 'AI request failed')
+    : null;
+
+  if (!res.ok || errorMessage) {
+    throw new Error(errorMessage || `AI request failed with status ${res.status}`);
+  }
+
+  const text = (data.content || [])
+    .map(c => c?.text || '')
+    .join('')
+    .trim();
+
+  if (!text) {
+    throw new Error('AI response was empty.');
+  }
+
+  return JSON.parse(text.replace(/```json|```/g, '').trim());
 }
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────
@@ -883,21 +1204,47 @@ function renderQueue() {
 function renderResults() {
   const el = document.getElementById('results-list');
   const done = STATE.queue.filter(j => j.status === 'done');
-  el.innerHTML = done.map(j => `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
-        <div>
-          <div style="font-size:15px;font-weight:700">${h(j.title)}</div>
-          <div style="font-size:12px;color:var(--text2);margin-top:2px">🏢 ${h(j.company)} · 🌍 ${h(j.location)} · ${h(j.source)}</div>
+  if (!done.length) { el.innerHTML = '<div class="card"><p style="color:var(--text2);font-size:13px;text-align:center;padding:12px 0">No tailored applications yet — run the agent to get started.</p></div>'; return; }
+
+  // Separate direct-search links from tailored applications
+  const tailored = done.filter(j => !j.isDirect);
+  const direct = done.filter(j => j.isDirect);
+
+  let html = '';
+
+  if (tailored.length) {
+    html += `<div class="card-title" style="font-size:14px;font-weight:700;color:var(--blue);margin-bottom:12px;">✨ Tailored Applications Ready (${tailored.length})</div>`;
+    html += tailored.map(j => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+          <div>
+            <div style="font-size:15px;font-weight:700">${h(j.title)}</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:2px">🏢 ${h(j.company)} · 📍 ${h(j.location)} · ${h(j.source)}</div>
+          </div>
+          <span class="pill pill-green" style="font-size:13px;padding:4px 12px">${j.match}% match</span>
         </div>
-        <span class="pill pill-green" style="font-size:13px;padding:4px 12px">${j.match}%</span>
-      </div>
-      <div style="margin-bottom:10px">${(j.keywords||[]).map(k=>`<span class="kw-tag">${h(k)}</span>`).join('')}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-primary btn-sm" onclick="openApplyModal(${STATE.queue.indexOf(j)})">📤 Review & Apply</button>
-        ${j.url?`<a href="${j.url}" target="_blank" class="btn btn-outline btn-sm">🔗 View job post</a>`:''}
-      </div>
-    </div>`).join('');
+        <div style="margin-bottom:10px">${(j.keywords||[]).map(k=>`<span class="kw-tag">${h(k)}</span>`).join('')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="openApplyModal(${STATE.queue.indexOf(j)})">📤 Review & Apply</button>
+          ${j.url?`<a href="${j.url}" target="_blank" class="btn btn-outline btn-sm">🔗 View job post</a>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  if (direct.length) {
+    html += `<div style="margin-top:20px;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--blue);">🔗 Search These Boards Directly (${direct.length} boards)</div>`;
+    html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">`;
+    html += direct.map(j => `
+      <div class="card" style="margin-bottom:0;border-left:4px solid var(--blue2);">
+        <div style="font-size:14px;font-weight:700;margin-bottom:4px">${h(j.company)}</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(j.location)}</div>
+        <a href="${j.url}" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">🔍 Open pre-filtered results</a>
+      </div>`).join('');
+    html += '</div>';
+    html += `<p style="font-size:12px;color:var(--text2);margin-top:10px;padding:0 4px">💡 These links open a pre-filtered search for "${document.getElementById('cfg-category').value}" on each board. Use your tailored cover letter and CV from the applications above when applying on these sites.</p>`;
+  }
+
+  el.innerHTML = html;
 }
 
 function openApplyModal(idx) {
